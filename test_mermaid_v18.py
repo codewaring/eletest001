@@ -83,5 +83,18 @@ class TestMermaidSyntaxCompatibility(unittest.TestCase):
                         errors.append(f"Block {idx + 1}: Unquoted '<' or '>' inside sequence message '{msg}'")
         self.assertEqual(len(errors), 0, "\n".join(errors))
 
+    def test_subgraph_syntax_validity(self):
+        """Ensure subgraph declarations with spaces or parentheses use valid 'subgraph id [\"Title\"]' or 'subgraph \"Title\"' format."""
+        errors = []
+        for idx, block in enumerate(self.raw_blocks):
+            for line in block.splitlines():
+                line_str = line.strip()
+                if line_str.startswith("subgraph"):
+                    sub_title = line_str[len("subgraph"):].strip()
+                    # If sub_title contains space or parenthesis, it must use `id ["Title"]` or `"Title"` format
+                    if (" " in sub_title or "(" in sub_title or ")" in sub_title) and not ("[" in sub_title and "]" in sub_title) and not (sub_title.startswith('"') and sub_title.endswith('"')):
+                        errors.append(f"Block {idx + 1}: Invalid subgraph declaration '{line_str}'. Must use 'subgraph id [\"Title\"]'")
+        self.assertEqual(len(errors), 0, "\n".join(errors))
+
 if __name__ == "__main__":
     unittest.main()

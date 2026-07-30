@@ -56,12 +56,12 @@ To prevent scope creep and ensure focus on core Tier 1 resolution, the following
 graph TD
     User([End User / Employee]) --> GeminiEntUI[Gemini Enterprise Chat UI <br> SAML / Okta Authenticated]
     
-    subgraph Gemini Enterprise App (Discovery Engine)
+    subgraph gemini_app ["Gemini Enterprise App (Discovery Engine)"]
         GeminiEntUI --> AssistantEngine[Default Assistant Engine <br> gemini-enterprise-17854150_1785415034337]
         AssistantEngine -->|A2A Protocol / JSON-RPC 2.0| A2ABridge[A2A Protocol Bridge]
     end
     
-    subgraph Cloud Run Microservice (hr-agentic-service)
+    subgraph cloud_run ["Cloud Run Microservice (hr-agentic-service)"]
         A2ABridge -->|POST / with Agent Identity| AgentCard[Agent Card Endpoint <br> /.well-known/agent-card.json]
         AgentCard --> CoreEngine[ADK Core Engine <br> app/agent.py]
         CoreEngine --> PolicyCheck{Policy Compliance <br> Pre-Check Engine}
@@ -247,7 +247,7 @@ spec:
 
 ```mermaid
 graph LR
-    subgraph Observability Engine
+    subgraph obs_engine ["Observability Engine"]
         Agent[Cloud Run Microservice] -->|OpenTelemetry SDK| TraceExporter[Cloud Trace Exporter]
         Agent -->|Structured JSON Logs| LogExporter[Cloud Logging Exporter]
         Agent -->|Prometheus Metrics| MonitoringExporter[Cloud Monitoring Exporter]
