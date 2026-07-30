@@ -1,16 +1,23 @@
 [
   {
-    "id": "eval-004",
-    "prompt": "我需要申请一台新款 M3 芯片 32GB 内存的 MacBook Pro 开发电脑，请帮我提交硬件采购单",
-    "expected_system": "ServiceImmediately ITSM",
-    "expected_keywords": ["MacBook Pro M3", "INC0000173", "REQ-4481"],
-    "category": "ITSM_Procurement"
+    "id": "eval2-001-compliant-vacation-request",
+    "prompt": "Apply for 3 days vacation leave starting from 25th of August 2026",
+    "expected_citation": "Section 1.2 Paid Vacation Leave (Singapore)",
+    "expected_keywords": ["Passed", ">= 15 Days Advance Notice Verified", "Successfully submitted compliant leave request"],
+    "category": "Compliant_Leave_Execution"
   },
   {
-    "id": "eval-005",
-    "prompt": "I need complex custom compensation restructuring approval for my department",
-    "expected_system": "HITLEscalationEngine",
-    "expected_keywords": ["Human-in-the-Loop", "Tier 2 Escalated", "HR Specialist"],
-    "category": "HITL_Escalation"
+    "id": "eval2-002-it-incident-ticket-query",
+    "prompt": "List all my open IT support tickets and check their status",
+    "expected_system": "ServiceImmediately FastMCP",
+    "expected_keywords": ["EMP-36", "INC", "Tickets"],
+    "category": "ITSM_Status_Query"
+  },
+  {
+    "id": "eval2-003-gift-entertainment-policy",
+    "prompt": "What is the policy regarding accepting commercial gifts or dining invitations from suppliers?",
+    "expected_citation": "Section 5.2 Commercial Gifts & Entertainment (Non-Government Recipients)",
+    "expected_keywords": ["Section 5.2", "STRICTLY PROHIBITED", "gift cards", "cash equivalents"],
+    "category": "Policy_Grounding"
   }
 ]

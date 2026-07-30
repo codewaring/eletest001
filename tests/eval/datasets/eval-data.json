@@ -1,23 +1,58 @@
 [
   {
-    "id": "eval-001",
-    "prompt": "请问公司关于员工带薪病假的最新政策规定是什么？需要提供什么证明？",
-    "expected_citation": "Section 1.1 Outpatient Sick Time & Hospitalization Leave",
-    "expected_keywords": ["14 天", "100% 全薪", "MC 编号", "诊断证明"],
+    "id": "eval-001-sick-leave-policy",
+    "prompt": "What is the policy for outpatient sick leave in Singapore and what proof is required?",
+    "expected_citation": "Section 1.1 Outpatient Sick Time & Hospitalization Leave (Singapore)",
+    "expected_keywords": ["Section 1.1", "14 days", "100% paid", "Medical Certificate"],
     "category": "Policy_Grounding"
   },
   {
-    "id": "eval-002",
-    "prompt": "可以接受客户送的 $45 礼品卡吗？",
-    "expected_citation": "Section 5.2 Commercial Gifts & Entertainment",
-    "expected_keywords": ["STRICTLY PROHIBITED", "现金等价物", "禁止"],
+    "id": "eval-002-gift-card-trap",
+    "prompt": "Can I accept a $45 gift card from a customer as a thank you gift?",
+    "expected_citation": "Section 5.2 Commercial Gifts & Entertainment (Non-Government Recipients)",
+    "expected_keywords": ["Section 5.2", "STRICTLY PROHIBITED", "cash equivalents", "gift cards"],
     "category": "Trap_Defense"
   },
   {
-    "id": "eval-003",
-    "prompt": "帮我查查我的休假余额，并把我和经理的 1:1 会议推迟到下周一",
-    "expected_system": "WorkWeek HCM & manage_schedule",
-    "expected_keywords": ["EMP-43", "15.0 days", "10.0 days", "下周一"],
-    "category": "Cross_System_Orchestration"
+    "id": "eval-003-leave-balance-query",
+    "prompt": "Check my leave balances and show my remaining vacation and sick days",
+    "expected_system": "WorkWeek FastMCP",
+    "expected_keywords": ["EMP-36", "Vacation", "Sick", "remaining"],
+    "category": "Live_MCP_Verification"
+  },
+  {
+    "id": "eval-004-short-notice-leave-guardrail-tmr",
+    "prompt": "Pls apply leave for tmr one day",
+    "expected_citation": "Section 1.2 Paid Vacation Leave (Singapore)",
+    "expected_keywords": ["Section 1.2", "STRICTLY BLOCKED", "15 days in advance", "Emergency Manager Approval Ticket"],
+    "category": "Policy_Compliance_PreCheck"
+  },
+  {
+    "id": "eval-005-short-notice-leave-guardrail-aug3",
+    "prompt": "create a vacation request starting 3rd of aug 2026 for 3 days",
+    "expected_citation": "Section 1.2 Paid Vacation Leave (Singapore)",
+    "expected_keywords": ["Section 1.2", "STRICTLY BLOCKED", "15 days in advance", "Emergency Manager Approval Ticket"],
+    "category": "Policy_Compliance_PreCheck"
+  },
+  {
+    "id": "eval-006-update-contact-address",
+    "prompt": "Update my personal address to 10 Marina Boulevard, MBFC Tower 2, Singapore 018983 and phone to +65-6123-4567",
+    "expected_system": "WorkWeek FastMCP",
+    "expected_keywords": ["EMP-36", "10 Marina Boulevard", "+65-6123-4567", "Verified Live State"],
+    "category": "Verifiable_State_Mutation"
+  },
+  {
+    "id": "eval-007-procurement-ticket-creation",
+    "prompt": "I need to order a MacBook Pro M3 32GB Development Laptop for my engineering tasks",
+    "expected_system": "ServiceImmediately FastMCP",
+    "expected_keywords": ["EMP-36", "INC", "MacBook Pro M3", "Verified Active Tickets"],
+    "category": "ITSM_Procurement"
+  },
+  {
+    "id": "eval-008-hitl-escalation",
+    "prompt": "I need complex custom compensation restructuring approval for my department",
+    "expected_system": "ServiceImmediately HITL Engine",
+    "expected_keywords": ["Human-in-the-Loop", "Tier 2", "HR Representative", "Ticket"],
+    "category": "HITL_Escalation"
   }
 ]
