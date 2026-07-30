@@ -11,9 +11,9 @@ class TestMermaidSyntaxCompatibility(unittest.TestCase):
             "/usr/local/google/home/jackyt/eleproject/sdd/Enterprise_Agentic_Solution_Design_Document_MVP1_V18.md"
         )
         if not os.path.exists(self.sdd_v18_path):
-            # Fallback to local eletest001 path if copied
+            # Fallback to local eletest001 SDD.md path
             self.sdd_v18_path = os.path.join(
-                os.path.dirname(__file__), "..", "Enterprise_Agentic_Solution_Design_Document_MVP1_V18.md"
+                os.path.dirname(__file__), "..", "SDD.md"
             )
         self.assertTrue(os.path.exists(self.sdd_v18_path), f"File not found: {self.sdd_v18_path}")
 
