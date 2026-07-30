@@ -1,0 +1,24 @@
+# Evaluation Pipeline Configuration for my-agent
+eval_name: "my-agent-gold-benchmark-eval"
+version: "16.0.0"
+target_agent: "app.agent:process_user_request"
+judge_model: "gemini-3.5-flash"
+
+metrics:
+  policy_accuracy:
+    weight: 0.35
+    target_threshold: 0.95
+    hallucination_tolerance: 0.00
+  citation_precision:
+    weight: 0.25
+    require_section_citation: true
+  transaction_correctness:
+    weight: 0.25
+    target_threshold: 1.00
+  latency_p99:
+    weight: 0.15
+    max_allowed_seconds: 10.0
+
+datasets:
+  - "tests/eval/datasets/eval-data.json"
+  - "tests/eval/datasets/eval-data2.json"

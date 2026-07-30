@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my-agent"
+version = "16.0.0"
+description = "APAC Elevate Cohort 3 Table 2 - HR & IT Policy Agentic Assistant"
+readme = "SDD.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "APAC Elevate Cohort 3 Table 2 Team", email = "admin@jackyt.altostrat.com" }
+]
+dependencies = [
+    "google-adk>=0.1.0",
+    "google-genai>=0.1.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "google-cloud-firestore>=2.14.0",
+    "google-cloud-storage>=2.14.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.6.0",
+    "pyyaml>=6.0.1"
+]
+
+[project.scripts]
+my-agent = "app.agent:main"

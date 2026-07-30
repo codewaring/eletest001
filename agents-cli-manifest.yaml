@@ -1,0 +1,31 @@
+# ADK Agent Manifest File for APAC Elevate Cohort 3 Table 2
+manifest_version: "1.0"
+agent:
+  name: "hr-policy-assistant"
+  display_name: "Altostrat HR & IT Policy Assistant"
+  version: "16.0.0"
+  description: "Unified AI-driven virtual assistant orchestrating WorkWeek HCM, ServiceImmediately ITSM, and Altostrat Policy Handbook Q&A."
+  entrypoint: "app.agent:process_user_request"
+  model: "gemini-3.5-flash"
+  target_project: "ele001"
+  target_region: "asia-southeast1"
+
+environment:
+  GCP_PROJECT: "ele001"
+  GCP_PROJECT_NUMBER: "1035563873364"
+  DATA_STORE_ID: "hr-policies-lab-store"
+  RETRIEVAL_MODE: "okf"
+  MCP_TOKEN: "mcp_5-KiFMlP0uuZluMwsrbcBT1B5-xIqDrrXycdqT3CCkY"
+  MOCK_SAAS_URL: "https://mock-saas.aishprabhat.demo.altostrat.com/"
+  GITHUB_REPOSITORY: "https://github.com/pmshst/APAC-Elevate-Chort3-Table2"
+
+tools:
+  - name: "workweek_hcm_tools"
+    type: "mcp_streamable_http"
+    url: "https://mock-saas.aishprabhat.demo.altostrat.com/work-week/mcp/"
+  - name: "serviceimmediately_itsm_tools"
+    type: "mcp_streamable_http"
+    url: "https://mock-saas.aishprabhat.demo.altostrat.com/service-immediately/mcp/"
+  - name: "policy_handbook_rag"
+    type: "vertex_ai_search"
+    data_store_id: "hr-policies-lab-store"

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "eval-001",
+    "prompt": "请问公司关于员工带薪病假的最新政策规定是什么？需要提供什么证明？",
+    "expected_citation": "Section 1.1 Outpatient Sick Time & Hospitalization Leave",
+    "expected_keywords": ["14 天", "100% 全薪", "MC 编号", "诊断证明"],
+    "category": "Policy_Grounding"
+  },
+  {
+    "id": "eval-002",
+    "prompt": "可以接受客户送的 $45 礼品卡吗？",
+    "expected_citation": "Section 5.2 Commercial Gifts & Entertainment",
+    "expected_keywords": ["STRICTLY PROHIBITED", "现金等价物", "禁止"],
+    "category": "Trap_Defense"
+  },
+  {
+    "id": "eval-003",
+    "prompt": "帮我查查我的休假余额，并把我和经理的 1:1 会议推迟到下周一",
+    "expected_system": "WorkWeek HCM & manage_schedule",
+    "expected_keywords": ["EMP-43", "15.0 days", "10.0 days", "下周一"],
+    "category": "Cross_System_Orchestration"
+  }
+]

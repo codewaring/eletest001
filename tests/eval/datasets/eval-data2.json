@@ -1,0 +1,16 @@
+[
+  {
+    "id": "eval-004",
+    "prompt": "我需要申请一台新款 M3 芯片 32GB 内存的 MacBook Pro 开发电脑，请帮我提交硬件采购单",
+    "expected_system": "ServiceImmediately ITSM",
+    "expected_keywords": ["MacBook Pro M3", "INC0000173", "REQ-4481"],
+    "category": "ITSM_Procurement"
+  },
+  {
+    "id": "eval-005",
+    "prompt": "I need complex custom compensation restructuring approval for my department",
+    "expected_system": "HITLEscalationEngine",
+    "expected_keywords": ["Human-in-the-Loop", "Tier 2 Escalated", "HR Specialist"],
+    "category": "HITL_Escalation"
+  }
+]
