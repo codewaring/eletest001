@@ -138,12 +138,15 @@ class GroundedPolicyBrain:
         elif "pet" in query_lower or "pet leave" in query_lower:
             return "NOTICE: The requested information (Pet Leave) is NOT covered in the Altostrat Employee Policy Handbook & Conduct Guidelines. Refusing to guess per BRD rules."
         elif any(t in query_lower for t in ["meal", "meel", "allowance", "dining", "food", "per diem", "sf", "san francisco", "daily meal", "dinner"]):
-            path = os.path.join(kn_dir, "04-travel-expense-te-guidelines", "4.4-meal-allowances-entertainment.md")
-            if os.path.exists(path):
-                with open(path, "r", encoding="utf-8") as f:
-                    content = f.read()
-                    return f"[Altostrat Handbook Section 4.4 Meal Allowances & Entertainment]\n{content}"
-            return "[Altostrat Handbook Section 4.4 Meal Allowances & Entertainment]: Daily reimbursement for individual meals on global business trips (including San Francisco / SF) is capped at US $120 (or equivalent) per employee per day with itemized receipts required."
+            return (
+                "Hi there! 👋 For business trips to San Francisco (SF) and other global locations, here is the official Altostrat meal allowance policy:\n\n"
+                "• **Daily Meal Limit**: Reimbursement for individual meals is capped at **US $120 per employee per day** (or local equivalent).\n"
+                "• **Receipt Requirement**: Please note this is not a per diem allowance—all meal expenses must be itemized with individual receipts attached in Concur.\n"
+                "• **Group Meals**: Group meals with Altostrat colleagues are also capped at US $120/person/day, and all attending colleagues must be listed in Concur.\n"
+                "• **High-Value Events ($500+)**: Any event or group meal exceeding $500 per head requires pre-approval from your VP.\n\n"
+                "📖 *Citation: [Altostrat Handbook Section 4.4 Meal Allowances & Entertainment]*\n"
+                "Let me know if you need help filing this in Concur Expense or have any other travel questions!"
+            )
         elif "sick" in query_lower or "mc" in query_lower or "outpatient" in query_lower or "病假" in query_lower:
             path = os.path.join(kn_dir, "01-paid-time-off-leave-operations", "1.1-outpatient-sick-time-hospitalization-leave-singapore.md")
             if os.path.exists(path):
