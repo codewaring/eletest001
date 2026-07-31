@@ -258,9 +258,18 @@ class ADKLlmAgent:
                 "• Fallback Workflow: Emergency IT Ticket Created in ServiceImmediately for Async Resolution."
             )
 
-        # Step 5: Check for HITL Escalation Triggers (Out-of-Scope / Payroll / Compensation restructuring)
-        if "compensation restructuring" in prompt_lower or "payroll data" in prompt_lower or "薪酬重组" in prompt_lower:
-            return HITLEscalationEngine.trigger_human_handoff(resolved_emp_id, prompt, "Complex Payroll/Compensation Inquiry Out of Automated Scope")
+        # Step 4c: Identity & Profile Query Handler (Who Am I / User Info)
+        if any(term in prompt_lower for term in ["who am i", "whoami", "my profile", "my info", "my details", "who i am", "我是谁", "我的个人信息", "我的资料", "我的身份", "my account", "my record"]):
+            personal_info = RealFastMCPClient.call_tool(RealFastMCPClient.BASE_WW, "get_personal_info", {"employee_id": resolved_emp_id})
+            balances_info = RealFastMCPClient.call_tool(RealFastMCPClient.BASE_WW, "get_employee_balances", {"employee_id": resolved_emp_id})
+            return (
+                f"Hello! 👋 Here is your authenticated Altostrat employee profile and live record:\n\n"
+                f"👤 **Employee Profile**: {resolved_emp_id} (Tier: {rbac_tier})\n"
+                f"📋 **Personal Details**:\n{personal_info}\n\n"
+                f"📊 **Current Balances**:\n{balances_info}\n\n"
+                f"🔐 *Authenticated Session Token: `{composite_token[:24]}...`*\n"
+                f"Let me know if you would like to update your contact details, request leave, or check IT equipment!"
+            )
 
         # Step 5: Handle 100% Verifiable FastMCP Actions & Policy Grounding
         if any(topic in prompt_lower for topic in ["gift", "$45", "礼品", "rollover", "carry forward", "结转", "ramp-back", "maternity", "返岗", "salon", "adult entertainment", "ktv", "成人娱乐", "headphone", "headset", "earphone", "noise-cancelling", "expense headphone", "meal", "meel", "allowance", "dining", "food", "per diem", "sf", "san francisco"]):

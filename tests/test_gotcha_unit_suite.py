@@ -136,6 +136,16 @@ class TestGotchaUnitSuite(unittest.TestCase):
             )
             self.assertTrue("120" in res or "Section 4.4" in res or "Meal Allowances" in res)
             self.assertNotIn("Processed successfully on GCP ele001 for EMP-43: what is the daily meel allowance cap in", res)
+    def test_12_who_am_i_profile_inquiry(self):
+        """Case 12: Employee identity and profile query (who am i)."""
+        from app.agent import process_user_request
+        async def run():
+            res = await process_user_request(
+                session_id="t-gotcha-12", emp_id="EMP-43", rbac_tier="STANDARD_EMPLOYEE",
+                user_prompt="who am i"
+            )
+            self.assertTrue("EMP-43" in res or "Personal Details" in res or "Employee Profile" in res)
+            self.assertNotIn("Processed successfully on GCP ele001 for EMP-43: who am i", res)
         asyncio.run(run())
 
 if __name__ == "__main__":
