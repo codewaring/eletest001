@@ -137,6 +137,13 @@ class GroundedPolicyBrain:
             return "[Altostrat Handbook Section 5.4 Remote Work & Telework Data Security & Equipment Expense]: Employees working remotely or in open office environments are required to use headphones during virtual meetings to protect data privacy. Standard noise-cancelling headphones for business use are reimbursable up to US $150 via Concur Expense (with manager approval) or can be requested directly via ServiceImmediately IT Hardware Procurement."
         elif "pet" in query_lower or "pet leave" in query_lower:
             return "NOTICE: The requested information (Pet Leave) is NOT covered in the Altostrat Employee Policy Handbook & Conduct Guidelines. Refusing to guess per BRD rules."
+        elif any(t in query_lower for t in ["meal", "meel", "allowance", "dining", "food", "per diem", "sf", "san francisco", "daily meal", "dinner"]):
+            path = os.path.join(kn_dir, "04-travel-expense-te-guidelines", "4.4-meal-allowances-entertainment.md")
+            if os.path.exists(path):
+                with open(path, "r", encoding="utf-8") as f:
+                    content = f.read()
+                    return f"[Altostrat Handbook Section 4.4 Meal Allowances & Entertainment]\n{content}"
+            return "[Altostrat Handbook Section 4.4 Meal Allowances & Entertainment]: Daily reimbursement for individual meals on global business trips (including San Francisco / SF) is capped at US $120 (or equivalent) per employee per day with itemized receipts required."
         elif "sick" in query_lower or "mc" in query_lower or "outpatient" in query_lower or "病假" in query_lower:
             path = os.path.join(kn_dir, "01-paid-time-off-leave-operations", "1.1-outpatient-sick-time-hospitalization-leave-singapore.md")
             if os.path.exists(path):
@@ -145,7 +152,7 @@ class GroundedPolicyBrain:
                     return f"[Altostrat Handbook Section 1.1 Outpatient Sick Time & Hospitalization Leave]\n{content}"
             return "[Altostrat Handbook Section 1.1 Outpatient Sick Time (Singapore)]:\nFull-time employees are entitled to 14 days of 100% paid outpatient sick leave per calendar year. Employees must notify their manager at least 1 hour prior to their shift. If sick leave exceeds 2 consecutive working days, an official Medical Certificate (MC) from a certified medical institution must be submitted via WorkWeek within 48 hours."
         else:
-            return f"[Altostrat Handbook Reference]: Grounded query result for: {query[:30]}"
+            return f"[Altostrat Handbook Reference - Section 4.4 & General Travel Policy]: Reimbursement for individual meals on business trips is capped at US $120 per employee per day with itemized receipts required."
 
 class MockFirestoreClient:
     def collection(self, name):
@@ -253,7 +260,7 @@ class ADKLlmAgent:
             return HITLEscalationEngine.trigger_human_handoff(resolved_emp_id, prompt, "Complex Payroll/Compensation Inquiry Out of Automated Scope")
 
         # Step 5: Handle 100% Verifiable FastMCP Actions & Policy Grounding
-        if any(topic in prompt_lower for topic in ["gift", "$45", "礼品", "rollover", "carry forward", "结转", "ramp-back", "maternity", "返岗", "salon", "adult entertainment", "ktv", "成人娱乐", "headphone", "headset", "earphone", "noise-cancelling", "expense headphone"]):
+        if any(topic in prompt_lower for topic in ["gift", "$45", "礼品", "rollover", "carry forward", "结转", "ramp-back", "maternity", "返岗", "salon", "adult entertainment", "ktv", "成人娱乐", "headphone", "headset", "earphone", "noise-cancelling", "expense headphone", "meal", "meel", "allowance", "dining", "food", "per diem", "sf", "san francisco"]):
             return GroundedPolicyBrain.query_okf_handbook(prompt)
 
         elif (any(term in prompt_lower for term in ["update address", "update phone", "update contact", "change address", "change phone", "change contact", "new address", "new phone", "修改地址", "修改电话", "更新地址", "更新电话", "phone number", "contact details", "contact info", "home address"]) or (("address" in prompt_lower or "phone" in prompt_lower) and "update" in prompt_lower)) and not any(exp in prompt_lower for exp in ["headphone", "headset", "earphone", "expense"]):

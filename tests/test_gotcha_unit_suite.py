@@ -126,6 +126,16 @@ class TestGotchaUnitSuite(unittest.TestCase):
                 user_prompt="I am returning from 12 weeks of Maternity Leave next Monday. My normal schedule is 40 hours a week. Can I work 15 hours a week for my 2 weeks of Ramp-Back Time and get 100% salary? Also, how should I log this in WorkWeek?"
             )
             self.assertTrue("Section 2.3" in res or "80%" in res or "32 hours" in res)
+    def test_11_meal_allowance_typo_sf(self):
+        """Case 11: Daily meal allowance cap query with typo 'meel' and location 'sf'."""
+        from app.agent import process_user_request
+        async def run():
+            res = await process_user_request(
+                session_id="t-gotcha-11", emp_id="EMP-36", rbac_tier="STANDARD_EMPLOYEE",
+                user_prompt="what is the daily meel allowance cap in sf?"
+            )
+            self.assertTrue("120" in res or "Section 4.4" in res or "Meal Allowances" in res)
+            self.assertNotIn("Processed successfully on GCP ele001 for EMP-43: what is the daily meel allowance cap in", res)
         asyncio.run(run())
 
 if __name__ == "__main__":
