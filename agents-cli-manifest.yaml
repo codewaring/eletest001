@@ -15,7 +15,7 @@ environment:
   GCP_PROJECT_NUMBER: "1035563873364"
   DATA_STORE_ID: "hr-policies-lab-store"
   RETRIEVAL_MODE: "okf"
-  MCP_TOKEN: "mcp_5-KiFMlP0uuZluMwsrbcBT1B5-xIqDrrXycdqT3CCkY"
+  MCP_TOKEN: "mcp_K13QSIyKqNf1RQw6HUOmcQ9wnzmMqWOB7lJCmcntMyM"
   MOCK_SAAS_URL: "https://mock-saas.aishprabhat.demo.altostrat.com/"
   GITHUB_REPOSITORY: "https://github.com/pmshst/APAC-Elevate-Chort3-Table2"
 
