@@ -63,5 +63,26 @@ class TestZeroConfigAuthAndFallback(unittest.TestCase):
 
         asyncio.run(run_test())
 
+    def test_04_headphones_expense_policy_routing(self):
+        """Verify noise-cancelling headphones expense query routes to policy handbook and does NOT trigger personal info update."""
+        from app.agent import process_user_request
+
+        async def run_test():
+            result = await process_user_request(
+                session_id="test-headphones-routing",
+                emp_id="EMP-36",
+                rbac_tier="STANDARD_EMPLOYEE",
+                user_prompt="are employees allowed to expense noise-cancelling headphones?"
+            )
+            # Ensure it does NOT trigger personal contact update (collision with "phone" inside "headphones")
+            self.assertNotIn("Successfully updated and verified personal contact details", result)
+            self.assertNotIn("10 Marina Boulevard", result)
+            # Ensure it returns policy handbook guidance regarding headphones / remote work / telework
+            self.assertIn("Handbook", result)
+            self.assertTrue("headphones" in result.lower() or "telework" in result.lower() or "expense" in result.lower())
+
+        asyncio.run(run_test())
+
 if __name__ == "__main__":
     unittest.main()
+

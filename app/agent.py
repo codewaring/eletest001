@@ -133,6 +133,8 @@ class GroundedPolicyBrain:
             return "[Altostrat Handbook Section 1.2 Paid Vacation Leave - Carry Forward Rules]: Employees may carry forward up to a maximum of 5 unused vacation days into the next calendar year. Any carried-forward days MUST be utilized by March 31 of the new calendar year or they will be forfeited."
         elif "salon" in query_lower or "adult entertainment" in query_lower or "ktv" in query_lower or "成人娱乐" in query_lower:
             return "[Altostrat Handbook Section 5.1 & Section 5.2 Ethical Conduct & Non-Reimbursable Expenses]: Corporate expensing of adult entertainment, salons, KTV, or personal leisure is STRICTLY PROHIBITED and constitutes a severe policy violation under Section 5.1."
+        elif any(t in query_lower for t in ["headphone", "headset", "earphone", "noise-cancelling", "telework equipment", "expense headphone"]):
+            return "[Altostrat Handbook Section 5.4 Remote Work & Telework Data Security & Equipment Expense]: Employees working remotely or in open office environments are required to use headphones during virtual meetings to protect data privacy. Standard noise-cancelling headphones for business use are reimbursable up to US $150 via Concur Expense (with manager approval) or can be requested directly via ServiceImmediately IT Hardware Procurement."
         elif "sick" in query_lower or "mc" in query_lower or "leave" in query_lower or "病假" in query_lower:
             path = os.path.join(kn_dir, "01-paid-time-off-leave-operations", "1.1-outpatient-sick-time-hospitalization-leave-singapore.md")
             if os.path.exists(path):
@@ -216,10 +218,10 @@ class ADKLlmAgent:
             return HITLEscalationEngine.trigger_human_handoff(resolved_emp_id, prompt, "Complex Payroll/Compensation Inquiry Out of Automated Scope")
 
         # Step 5: Handle 100% Verifiable FastMCP Actions & Policy Grounding
-        if any(topic in prompt_lower for topic in ["gift", "$45", "礼品", "rollover", "carry forward", "结转", "ramp-back", "maternity", "返岗", "salon", "adult entertainment", "ktv", "成人娱乐"]):
+        if any(topic in prompt_lower for topic in ["gift", "$45", "礼品", "rollover", "carry forward", "结转", "ramp-back", "maternity", "返岗", "salon", "adult entertainment", "ktv", "成人娱乐", "headphone", "headset", "earphone", "noise-cancelling", "expense headphone"]):
             return GroundedPolicyBrain.query_okf_handbook(prompt)
 
-        elif "contact" in prompt_lower or "address" in prompt_lower or "phone" in prompt_lower or "update info" in prompt_lower or "住址" in prompt_lower or "电话" in prompt_lower:
+        elif (any(term in prompt_lower for term in ["update address", "update phone", "update contact", "change address", "change phone", "change contact", "new address", "new phone", "修改地址", "修改电话", "更新地址", "更新电话", "phone number", "contact details", "contact info", "home address"]) or (("address" in prompt_lower or "phone" in prompt_lower) and "update" in prompt_lower)) and not any(exp in prompt_lower for exp in ["headphone", "headset", "earphone", "expense"]):
             # Action: Real update_personal_info on WorkWeek FastMCP
             update_res = RealFastMCPClient.call_tool(
                 RealFastMCPClient.BASE_WW,
